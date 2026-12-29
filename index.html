@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NetWatch</title>
+    <meta http-equiv="refresh" content="3">
+</head>
+<body>
+    <h1>NetWatch</h1>
+
+    <h2>Alerts</h2>
+    {% if alerts %}
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Time</th>
+            <th>Attack</th>
+            <th>Source</th>
+            <th>Details</th>
+        </tr>
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.time }}</td>
+            <td>{{ alert.name }}</td>
+            <td>{{ alert.source }}</td>
+            <td>{{ alert.details }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No alerts yet</p>
+    {% endif %}
+
+    <h2>Packets</h2>
+    <ul>
+        {% for name, count in protocols %}
+        <li>{{ name }}: {{ count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Top IPs</h2>
+    <ol>
+        {% for ip, count in top_ips %}
+        <li>{{ ip }} ({{ count }} packets)</li>
+        {% endfor %}
+    </ol>
+</body>
+</html>
